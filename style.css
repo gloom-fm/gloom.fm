@@ -1,0 +1,244 @@
+@font-face {
+  font-family: "Archivo";
+  font-style: normal;
+  font-weight: 400 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+  src: url("fonts/archivo-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Archivo";
+  font-style: normal;
+  font-weight: 400 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+  src: url("fonts/archivo-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/plex-mono-400-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/plex-mono-400-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("fonts/plex-mono-700-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("fonts/plex-mono-700-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  --ink: #1f1b16;
+  --paper: #ece5d4;
+  --muted: #6e6656;
+  --body: #3e382e;
+  --rule: #c9bea6;
+  --red: oklch(0.55 0.19 32);
+  --orange: oklch(0.7 0.16 55);
+  --yellow: oklch(0.84 0.15 88);
+  --teal: oklch(0.58 0.09 205);
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --display: Archivo, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--red); text-decoration: none; }
+a:hover { color: var(--paper); background: var(--red); }
+::selection { background: var(--yellow); color: var(--ink); }
+
+code {
+  font-family: var(--mono);
+  background: #e0d7c2;
+  padding: 0 4px;
+}
+
+.page { min-height: 100vh; display: flex; flex-direction: column; }
+
+.stripe { display: flex; height: 6px; }
+.stripe span { flex: 1; }
+.stripe span:nth-child(1) { background: var(--red); }
+.stripe span:nth-child(2) { background: var(--orange); }
+.stripe span:nth-child(3) { background: var(--yellow); }
+.stripe span:nth-child(4) { background: var(--teal); }
+
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: 20px; padding-right: 20px; }
+
+/* Header */
+.site-header { border-bottom: 2px solid var(--ink); }
+.site-header .wrap {
+  padding-top: 14px; padding-bottom: 14px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+}
+.brand { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.logo {
+  color: var(--ink);
+  font-family: var(--display); font-weight: 900; font-stretch: 125%;
+  font-size: 22px; letter-spacing: -0.02em; text-transform: uppercase; line-height: 1;
+}
+.logo:hover { color: var(--ink); background: transparent; }
+.logo span { color: var(--red); }
+.tag {
+  border: 1px solid var(--ink); padding: 2px 6px;
+  font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
+}
+.site-nav { display: flex; gap: 4px; text-transform: uppercase; letter-spacing: 0.08em; font-size: 11px; }
+.site-nav a { padding: 3px 6px; }
+
+/* Main */
+main.wrap {
+  flex: 1; width: 100%;
+  padding-top: 24px; padding-bottom: 24px;
+  display: flex; flex-direction: column; gap: 28px;
+}
+
+.intro { border-bottom: 2px solid var(--ink); padding-bottom: 14px; display: flex; flex-direction: column; gap: 14px; }
+h1 {
+  margin: 0;
+  font-family: var(--display); font-weight: 900; font-stretch: 112%;
+  font-size: 44px; line-height: 0.92; letter-spacing: -0.025em; text-transform: uppercase;
+  max-width: 620px; text-wrap: balance;
+}
+
+.warning {
+  border: 2px solid var(--ink);
+  border-left: 8px solid var(--red);
+  padding: 10px 12px;
+  color: var(--body);
+  text-wrap: pretty;
+  max-width: 760px;
+}
+.warning strong {
+  color: var(--ink);
+  text-transform: uppercase; letter-spacing: 0.12em; font-size: 10px;
+  margin-right: 6px;
+}
+.warning p { margin: 0; }
+
+/* Groups of projects */
+.group { border: 2px solid var(--ink); display: flex; flex-direction: column; }
+.group > h2 {
+  margin: 0; padding: 6px 10px;
+  font-family: var(--display); font-weight: 900; font-stretch: 115%;
+  text-transform: uppercase; font-size: 15px; letter-spacing: 0.01em; line-height: 1.5;
+}
+.group--editor > h2 { background: var(--red); color: var(--paper); }
+.group--report > h2 { background: var(--orange); color: var(--ink); }
+.group--libraries > h2 { background: var(--teal); color: var(--ink); }
+
+.columns, .row {
+  display: flex; flex-wrap: wrap; gap: 10px 16px;
+}
+.columns {
+  padding: 5px 10px;
+  color: var(--muted); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
+  border-bottom: 1px solid var(--rule);
+}
+.col-project { flex: 1 1 260px; min-width: 0; }
+.col-requires { flex: 0 0 150px; color: var(--body); }
+.col-version { flex: 0 0 90px; display: flex; }
+.col-links { flex: 0 0 90px; display: flex; flex-direction: column; gap: 2px; text-transform: uppercase; letter-spacing: 0.08em; font-size: 11px; }
+.columns .col-requires { color: var(--muted); }
+
+.project + .project { border-top: 1px solid var(--rule); }
+.row { padding: 14px 10px; align-items: flex-start; }
+.col-project { display: flex; flex-direction: column; gap: 5px; }
+.name {
+  font-family: var(--display); font-weight: 800; font-stretch: 110%;
+  font-size: 18px; letter-spacing: -0.01em; line-height: 1.1; align-self: flex-start;
+}
+.summary { color: var(--body); text-wrap: pretty; }
+.credit { color: var(--muted); font-size: 11px; text-wrap: pretty; }
+.chips { display: flex; gap: 4px; flex-wrap: wrap; }
+.chip { border: 1px solid var(--ink); padding: 0 5px; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; }
+.version { background: var(--yellow); color: var(--ink); font-weight: 700; padding: 1px 6px; letter-spacing: 0.06em; align-self: flex-start; }
+.col-links a { align-self: flex-start; padding: 3px 6px; margin: -3px -6px; }
+
+.install-cmd {
+  font-family: var(--mono); font-size: 11px;
+  color: var(--paper); background: var(--ink);
+  padding: 2px 6px; align-self: flex-start;
+  max-width: 100%; overflow-x: auto; white-space: nowrap;
+}
+
+/* Install panel */
+.install { display: flex; flex-direction: column-reverse; }
+.install > summary {
+  list-style: none;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  height: 22px; border-top: 1px solid var(--rule);
+  cursor: pointer;
+  font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+}
+.install > summary::-webkit-details-marker { display: none; }
+.install > summary:hover { background: var(--ink); color: var(--paper); }
+.install > summary::after {
+  content: "";
+  width: 6px; height: 6px;
+  border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+}
+.install[open] > summary::after { transform: translateY(2px) rotate(-135deg); }
+.install > summary .when-open { display: none; }
+.install[open] > summary .when-open { display: inline; }
+.install[open] > summary .when-closed { display: none; }
+
+.install-body {
+  border-top: 1px dashed #a89c84;
+  padding: 12px 10px 14px;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.install-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.label { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.copy {
+  border: 1px solid var(--ink); background: transparent; color: var(--ink);
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 2px 6px; cursor: pointer;
+}
+.copy:hover { background: var(--ink); color: var(--paper); }
+pre {
+  margin: 0; background: var(--ink); color: var(--paper);
+  font-family: var(--mono); font-size: 12px; line-height: 1.6;
+  padding: 12px 14px; overflow-x: auto;
+}
+.install-body p { margin: 0; color: var(--body); }
+
+/* Footer */
+.site-footer { border-top: 2px solid var(--ink); }
+.site-footer .wrap {
+  padding-top: 12px; padding-bottom: 12px;
+  display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  color: var(--muted); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
+}

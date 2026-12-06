@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>gloom.fm: Tools for Ruby developers</title>
+  <meta name="description" content="rubycritic-rs, rubycritic.nvim, flog-rs, flay-rs and reek-rs: Rust ports of RubyCritic, Flog, Flay and Reek, and a Neovim plugin.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/plex-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+  <div class="stripe" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+
+  <header class="site-header">
+    <div class="wrap">
+      <div class="brand">
+        <a href="/" class="logo">GLOOM<span>.FM</span></a>
+        <span class="tag">Tools for Ruby</span>
+      </div>
+      <nav class="site-nav">
+        <a href="https://github.com/gloom-fm">[GitHub]</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="intro">
+      <h1>Tools for Ruby developers.</h1>
+      <div class="warning">
+        <p><strong>Warning</strong>These are vibe coded, pseudo ports of the <a href="https://github.com/whitesmith/rubycritic">RubyCritic</a>, <a href="https://github.com/seattlerb/flog">Flog</a>, <a href="https://github.com/seattlerb/flay">Flay</a> and <a href="https://github.com/troessner/reek">Reek</a> Ruby gems. Use at your own risk. When things go right, credit goes to the authors this code is based on. When things go wrong, blame goes to you for installing it.</p>
+      </div>
+    </div>
+
+    <section id="editor" class="group group--editor">
+      <h2>Editor Plugins</h2>
+      <div class="columns">
+        <span class="col-project">Project</span><span class="col-requires">Requires</span><span class="col-version">Version</span><span class="col-links"></span>
+      </div>
+      <div class="project">
+        <div class="row">
+          <div class="col-project">
+            <a class="name" href="https://github.com/gloom-fm/rubycritic.nvim">rubycritic.nvim</a>
+            <span class="summary">Neovim configuration for <code>rubycritic-lsp</code>: each RubyCritic smell as a diagnostic, with its documentation on hover, and the module's rating above its first line.</span>
+          </div>
+          <span class="col-requires">Neovim 0.12+<br>rubycritic-lsp</span>
+          <span class="col-version"><span class="version">v0.1.0</span></span>
+          <span class="col-links"><a href="https://github.com/gloom-fm/rubycritic.nvim">Source →</a></span>
+        </div>
+        <details class="install" open>
+          <summary><span class="when-closed">Install now</span><span class="when-open">Hide</span></summary>
+          <div class="install-body">
+            <div class="install-head">
+              <span class="label">Neovim 0.12 · vim.pack</span>
+              <button class="copy" type="button" data-copy="nvim-setup" hidden>Copy</button>
+            </div>
+<pre id="nvim-setup">-- init.lua
+vim.pack.add({ "https://github.com/gloom-fm/rubycritic.nvim" })
+vim.lsp.enable("rubycritic")</pre>
+            <p>Requires <code>rubycritic-lsp</code> on your <code>PATH</code>: <code>gem install rubycritic-rs</code> or <code>cargo install rubycritic-lsp</code>.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section id="report" class="group group--report">
+      <h2>Command Line &amp; Language Server</h2>
+      <div class="project">
+        <div class="row">
+          <div class="col-project">
+            <a class="name" href="https://github.com/gloom-fm/rubycritic-rs">rubycritic-rs</a>
+            <span class="summary">RubyCritic 5.0.0's code quality report, computed in Rust. The <code>rubycritic</code> binary takes RubyCritic's options and <code>.rubycritic.yml</code> settings; <code>rubycritic-lsp</code> shows smells and ratings in your editor.</span>
+            <div class="chips"><span class="chip">CLI</span><span class="chip">LSP</span><span class="chip">Rake task</span></div>
+            <code class="install-cmd">gem install rubycritic-rs</code>
+            <span class="credit">Ported from <a href="https://github.com/whitesmith/rubycritic">RubyCritic</a> by Guilherme Simões, Nuno Silva, Lucas Mazza, Timo Rößner and contributors.</span>
+          </div>
+          <span class="col-requires">Rust 1.88+<br>Ruby 3.3+</span>
+          <span class="col-version"><span class="version">v0.1.0</span></span>
+          <span class="col-links"><a href="https://github.com/gloom-fm/rubycritic-rs">Source →</a></span>
+        </div>
+      </div>
+    </section>
+
+    <section id="libraries" class="group group--libraries">
+      <h2>Libraries</h2>
+      <div class="project">
+        <div class="row">
+          <div class="col-project">
+            <a class="name" href="https://github.com/gloom-fm/flog-rs">flog-rs</a>
+            <span class="summary">Flog's ABC complexity scores, computed in Rust from Prism's syntax tree.</span>
+            <code class="install-cmd">gem install flog_rs</code>
+            <span class="credit">Ported from <a href="https://github.com/seattlerb/flog">Flog</a> by Ryan Davis.</span>
+          </div>
+          <span class="col-requires">Rust 1.85+<br>Ruby 3.3+</span>
+          <span class="col-version"><span class="version">v0.1.0</span></span>
+          <span class="col-links"><a href="https://github.com/gloom-fm/flog-rs">Source →</a></span>
+        </div>
+      </div>
+      <div class="project">
+        <div class="row">
+          <div class="col-project">
+            <a class="name" href="https://github.com/gloom-fm/flay-rs">flay-rs</a>
+            <span class="summary">Flay's structural duplication analysis, computed in Rust from Prism's syntax tree.</span>
+            <code class="install-cmd">gem install flay_rs</code>
+            <span class="credit">Ported from <a href="https://github.com/seattlerb/flay">Flay</a> by Ryan Davis.</span>
+          </div>
+          <span class="col-requires">Rust 1.85+<br>Ruby 3.3+</span>
+          <span class="col-version"><span class="version">v0.1.0</span></span>
+          <span class="col-links"><a href="https://github.com/gloom-fm/flay-rs">Source →</a></span>
+        </div>
+      </div>
+      <div class="project">
+        <div class="row">
+          <div class="col-project">
+            <a class="name" href="https://github.com/gloom-fm/reek-rs">reek-rs</a>
+            <span class="summary">Reek's code smells, computed in Rust from Prism's syntax tree.</span>
+            <code class="install-cmd">gem install reek_rs</code>
+            <span class="credit">Ported from <a href="https://github.com/troessner/reek">Reek</a> by Kevin Rutherford, Timo Roessner, Matijs van Zuijlen, Piotr Szotkowski and contributors.</span>
+          </div>
+          <span class="col-requires">Rust 1.88+<br>Ruby 3.3+</span>
+          <span class="col-version"><span class="version">v0.1.0</span></span>
+          <span class="col-links"><a href="https://github.com/gloom-fm/reek-rs">Source →</a></span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© 2026 gloom.fm</span>
+      <span>MIT licensed</span>
+    </div>
+  </footer>
+</div>
+
+<script>
+  for (const button of document.querySelectorAll("[data-copy]")) {
+    if (!navigator.clipboard) continue;
+    button.hidden = false;
+    button.addEventListener("click", async () => {
+      await navigator.clipboard.writeText(document.getElementById(button.dataset.copy).textContent);
+      button.textContent = "Copied";
+      clearTimeout(button.resetTimer);
+      button.resetTimer = setTimeout(() => { button.textContent = "Copy"; }, 1500);
+    });
+  }
+</script>
+</body>
+</html>
