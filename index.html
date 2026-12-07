@@ -16,10 +16,7 @@
 
   <header class="site-header">
     <div class="wrap">
-      <div class="brand">
-        <a href="/" class="logo">GLOOM<span>.FM</span></a>
-        <span class="tag">Tools for Ruby</span>
-      </div>
+      <a href="/" class="logo">GLOOM<span>.FM</span></a>
       <nav class="site-nav">
         <a href="https://github.com/gloom-fm">[GitHub]</a>
       </nav>
@@ -36,20 +33,18 @@
 
     <section id="editor" class="group group--editor">
       <h2>Editor Plugins</h2>
-      <div class="columns">
-        <span class="col-project">Project</span><span class="col-requires">Requires</span><span class="col-version">Version</span><span class="col-links"></span>
-      </div>
       <div class="project">
         <div class="row">
-          <div class="col-project">
+          <div class="project-head">
             <a class="name" href="https://github.com/gloom-fm/rubycritic.nvim">rubycritic.nvim</a>
+            <span class="version">v0.1.0</span>
+          </div>
+          <div class="project-body">
             <span class="summary">Neovim configuration for <code>rubycritic-lsp</code>: each RubyCritic smell as a diagnostic, with its documentation on hover, and the module's rating above its first line.</span>
           </div>
-          <span class="col-requires">Neovim 0.12+<br>rubycritic-lsp</span>
-          <span class="col-version"><span class="version">v0.1.0</span></span>
-          <span class="col-links"><a href="https://github.com/gloom-fm/rubycritic.nvim">Source →</a></span>
+          <span class="requires"><span class="label">Requires</span><span class="requirement">Neovim 0.12+</span><span class="requirement">rubycritic-lsp</span></span>
         </div>
-        <details class="install" open>
+        <details class="install">
           <summary><span class="when-closed">Install now</span><span class="when-open">Hide</span></summary>
           <div class="install-body">
             <div class="install-head">
@@ -69,16 +64,17 @@ vim.lsp.enable("rubycritic")</pre>
       <h2>Command Line &amp; Language Server</h2>
       <div class="project">
         <div class="row">
-          <div class="col-project">
+          <div class="project-head">
             <a class="name" href="https://github.com/gloom-fm/rubycritic-rs">rubycritic-rs</a>
-            <span class="summary">RubyCritic 5.0.0's code quality report, computed in Rust. The <code>rubycritic</code> binary takes RubyCritic's options and <code>.rubycritic.yml</code> settings; <code>rubycritic-lsp</code> shows smells and ratings in your editor.</span>
-            <div class="chips"><span class="chip">CLI</span><span class="chip">LSP</span><span class="chip">Rake task</span></div>
-            <code class="install-cmd">gem install rubycritic-rs</code>
-            <span class="credit">Ported from <a href="https://github.com/whitesmith/rubycritic">RubyCritic</a> by Guilherme Simões, Nuno Silva, Lucas Mazza, Timo Rößner and contributors.</span>
+            <span class="version">v0.1.0</span>
           </div>
-          <span class="col-requires">Rust 1.88+<br>Ruby 3.3+</span>
-          <span class="col-version"><span class="version">v0.1.0</span></span>
-          <span class="col-links"><a href="https://github.com/gloom-fm/rubycritic-rs">Source →</a></span>
+          <div class="project-body">
+            <span class="summary">RubyCritic 5.0.0's code quality report, computed in Rust. The <code>rubycritic</code> binary takes RubyCritic's options and <code>.rubycritic.yml</code> settings; <code>rubycritic-lsp</code> shows smells and ratings in your editor.</span>
+            <div class="chips"><span class="chip">CLI</span><span class="chip">LSP</span></div>
+            <code class="install-cmd">gem install rubycritic-rs</code>
+            <span class="credit">A Rust port of <a href="https://github.com/whitesmith/rubycritic">RubyCritic</a>.</span>
+          </div>
+          <span class="requires"><span class="label">Requires</span><span class="requirement">Rust 1.88+</span><span class="requirement">Ruby 3.3+</span></span>
         </div>
       </div>
     </section>
@@ -87,41 +83,44 @@ vim.lsp.enable("rubycritic")</pre>
       <h2>Libraries</h2>
       <div class="project">
         <div class="row">
-          <div class="col-project">
+          <div class="project-head">
             <a class="name" href="https://github.com/gloom-fm/flog-rs">flog-rs</a>
+            <span class="version">v0.1.0</span>
+          </div>
+          <div class="project-body">
             <span class="summary">Flog's ABC complexity scores, computed in Rust from Prism's syntax tree.</span>
             <code class="install-cmd">gem install flog-rs</code>
-            <span class="credit">Ported from <a href="https://github.com/seattlerb/flog">Flog</a> by Ryan Davis.</span>
+            <span class="credit">A Rust port of <a href="https://github.com/seattlerb/flog">Flog</a>.</span>
           </div>
-          <span class="col-requires">Rust 1.85+<br>Ruby 3.3+</span>
-          <span class="col-version"><span class="version">v0.1.0</span></span>
-          <span class="col-links"><a href="https://github.com/gloom-fm/flog-rs">Source →</a></span>
+          <span class="requires"><span class="label">Requires</span><span class="requirement">Rust 1.85+</span><span class="requirement">Ruby 3.3+</span></span>
         </div>
       </div>
       <div class="project">
         <div class="row">
-          <div class="col-project">
+          <div class="project-head">
             <a class="name" href="https://github.com/gloom-fm/flay-rs">flay-rs</a>
+            <span class="version">v0.1.0</span>
+          </div>
+          <div class="project-body">
             <span class="summary">Flay's structural duplication analysis, computed in Rust from Prism's syntax tree.</span>
             <code class="install-cmd">gem install flay-rs</code>
-            <span class="credit">Ported from <a href="https://github.com/seattlerb/flay">Flay</a> by Ryan Davis.</span>
+            <span class="credit">A Rust port of <a href="https://github.com/seattlerb/flay">Flay</a>.</span>
           </div>
-          <span class="col-requires">Rust 1.85+<br>Ruby 3.3+</span>
-          <span class="col-version"><span class="version">v0.1.0</span></span>
-          <span class="col-links"><a href="https://github.com/gloom-fm/flay-rs">Source →</a></span>
+          <span class="requires"><span class="label">Requires</span><span class="requirement">Rust 1.85+</span><span class="requirement">Ruby 3.3+</span></span>
         </div>
       </div>
       <div class="project">
         <div class="row">
-          <div class="col-project">
+          <div class="project-head">
             <a class="name" href="https://github.com/gloom-fm/reek-rs">reek-rs</a>
+            <span class="version">v0.1.0</span>
+          </div>
+          <div class="project-body">
             <span class="summary">Reek's code smells, computed in Rust from Prism's syntax tree.</span>
             <code class="install-cmd">gem install reek-rs</code>
-            <span class="credit">Ported from <a href="https://github.com/troessner/reek">Reek</a> by Kevin Rutherford, Timo Roessner, Matijs van Zuijlen, Piotr Szotkowski and contributors.</span>
+            <span class="credit">A Rust port of <a href="https://github.com/troessner/reek">Reek</a>.</span>
           </div>
-          <span class="col-requires">Rust 1.88+<br>Ruby 3.3+</span>
-          <span class="col-version"><span class="version">v0.1.0</span></span>
-          <span class="col-links"><a href="https://github.com/gloom-fm/reek-rs">Source →</a></span>
+          <span class="requires"><span class="label">Requires</span><span class="requirement">Rust 1.88+</span><span class="requirement">Ruby 3.3+</span></span>
         </div>
       </div>
     </section>
