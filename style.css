@@ -181,7 +181,7 @@ main.wrap {
   display: flex; flex-direction: column; gap: var(--space-6);
 }
 
-.intro { border-bottom: 2px solid var(--rule); padding-bottom: var(--space-5); display: flex; flex-direction: column; gap: var(--space-5); }
+.intro { display: flex; flex-direction: column; gap: var(--space-5); }
 h1 {
   margin: 0;
   font-family: var(--display); font-weight: 900; font-stretch: 112%;
@@ -236,7 +236,8 @@ h1 {
 
 .requires { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-2); color: var(--body); }
 .requirement { white-space: nowrap; }
-.requirement:not(:last-child)::after { content: " ·"; color: var(--muted); }
+/* The dot's left margin matches the 8px gap after it, so it sits centered between the requirements. */
+.requirement:not(:last-child)::after { content: "·"; margin-left: var(--space-2); color: var(--muted); }
 
 /* On wider screens the requirements get their own column, right of the project's name, summary and install command. */
 @media (min-width: 721px) {
@@ -321,4 +322,11 @@ pre {
   padding-top: var(--space-5); padding-bottom: var(--space-5);
   display: flex; justify-content: space-between; gap: var(--space-3); flex-wrap: wrap;
   color: var(--muted); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
+}
+
+/* On mobile (after the rules it overrides), drop the section outlines. The heading-to-warning gap
+   matches main's 32px gap, so the warning sits evenly between the heading and the first section. */
+@media (max-width: 480px) {
+  .intro { gap: var(--space-6); }
+  .group { border: none; border-radius: 0; }
 }
