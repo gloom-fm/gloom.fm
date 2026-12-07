@@ -87,13 +87,17 @@
   --muted: #6e6656;
   --body: #3e382e;
   --rule: #c9bea6;
-  --red: oklch(0.55 0.19 32);
-  --orange: oklch(0.7 0.16 55);
-  --yellow: oklch(0.84 0.15 88);
-  --teal: oklch(0.58 0.09 205);
+  --olive: oklch(0.5 0.1 115);
+  --mustard: oklch(0.76 0.14 85);
+  --rust: oklch(0.5 0.1 35);
   --sans: Lato, system-ui, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
   --display: Archivo, sans-serif;
+
+  /* Three type sizes. */
+  --text-sm: 13px;
+  --text-md: 16px;
+  --text-lg: 44px;
 
   /* Spacing scale */
   --space-1: 4px;
@@ -103,8 +107,9 @@
   --space-5: 24px;
   --space-6: 32px;
   --space-7: 48px;
+  --space-8: 72px;
 
-  /* Padding around a link's red hover background. A matching negative
+  /* Padding around a link's rust hover background. A matching negative
      margin cancels it, so links keep their position in the layout. */
   --link-pad-y: 2px;
   --link-pad-x: 4px;
@@ -121,22 +126,22 @@ body {
   background: var(--paper);
   color: var(--ink);
   font-family: var(--sans);
-  font-size: 14px;
+  font-size: var(--text-md);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
 
 a {
-  color: var(--red); text-decoration: none;
+  color: var(--rust); text-decoration: none;
   padding: var(--link-pad-y) var(--link-pad-x);
   margin: calc(-1 * var(--link-pad-y)) calc(-1 * var(--link-pad-x));
   -webkit-box-decoration-break: clone; box-decoration-break: clone;
 }
-a:hover { color: var(--paper); background: var(--red); }
-::selection { background: var(--yellow); color: var(--ink); }
+a:hover { color: var(--paper); background: var(--rust); border-radius: var(--radius-sm); }
+::selection { background: var(--mustard); color: var(--ink); }
 
 code {
-  font-family: var(--mono);
+  font-family: var(--mono); font-size: var(--text-sm);
   background: #e0d7c2;
   padding: 0 4px;
   border-radius: var(--radius-sm);
@@ -146,84 +151,79 @@ code {
 
 .stripe { display: flex; height: 6px; }
 .stripe span { flex: 1; }
-.stripe span:nth-child(1) { background: var(--red); }
-.stripe span:nth-child(2) { background: var(--orange); }
-.stripe span:nth-child(3) { background: var(--yellow); }
-.stripe span:nth-child(4) { background: var(--teal); }
+.stripe span:nth-child(1) { background: var(--ink); }
+.stripe span:nth-child(2) { background: var(--olive); }
 
-.wrap { max-width: 1120px; margin: 0 auto; padding-left: 20px; padding-right: 20px; }
+.wrap { max-width: 960px; margin: 0 auto; padding-left: 20px; padding-right: 20px; }
 @media (max-width: 480px) {
   .wrap { padding-left: var(--space-4); padding-right: var(--space-4); }
-  /* The project groups run edge to edge; the intro keeps the page's side padding. */
+  /* The warning and the project groups run edge to edge; the heading keeps the page's side padding. */
   main.wrap { padding-left: 0; padding-right: 0; }
-  .intro { padding-left: var(--space-4); padding-right: var(--space-4); }
+  h1 { padding-left: var(--space-4); padding-right: var(--space-4); }
 }
 
 /* Header */
 .site-header .wrap {
-  padding-top: var(--space-5); padding-bottom: var(--space-5);
+  padding-top: var(--space-6); padding-bottom: var(--space-6);
   display: flex; align-items: center; justify-content: space-between; gap: var(--space-4);
 }
 .logo {
   color: var(--ink);
   font-family: var(--display); font-weight: 900; font-stretch: 125%;
-  font-size: 22px; letter-spacing: -0.02em; text-transform: uppercase; line-height: 1;
+  font-size: var(--text-md); letter-spacing: -0.02em; text-transform: uppercase; line-height: 1;
   padding: 0; margin: 0;
 }
 .logo:hover { color: var(--ink); background: transparent; }
-.logo span { color: var(--red); }
-.site-nav { display: flex; gap: var(--space-2); text-transform: uppercase; letter-spacing: 0.08em; font-size: 11px; }
+.logo span { color: var(--olive); }
+.site-nav { display: flex; gap: var(--space-2); font-size: var(--text-sm); }
 
 /* Main */
 main.wrap {
   flex: 1; width: 100%;
-  padding-top: var(--space-6); padding-bottom: var(--space-6);
-  display: flex; flex-direction: column; gap: var(--space-6);
+  padding-top: var(--space-7); padding-bottom: var(--space-8);
+  display: flex; flex-direction: column; gap: var(--space-8);
 }
 
-.intro { display: flex; flex-direction: column; gap: var(--space-5); }
+.intro { display: flex; flex-direction: column; gap: var(--space-6); }
 h1 {
   margin: 0;
   font-family: var(--display); font-weight: 900; font-stretch: 112%;
-  font-size: clamp(30px, 9vw, 44px); line-height: 0.92; letter-spacing: -0.025em; text-transform: uppercase;
+  font-size: var(--text-lg); line-height: 0.92; letter-spacing: -0.025em; text-transform: uppercase;
   max-width: 620px; text-wrap: balance;
 }
 
 .warning {
   border: 2px solid var(--rule);
-  border-left: 8px solid var(--red);
+  border-left: 8px solid var(--mustard);
   border-radius: var(--radius);
-  padding: var(--space-4) var(--space-3);
+  padding: var(--space-5);
   color: var(--body);
   text-wrap: pretty;
-  max-width: 760px;
 }
 .warning strong {
   color: var(--ink);
-  text-transform: uppercase; letter-spacing: 0.12em; font-size: 10px;
-  margin-right: var(--space-2);
 }
 .warning p { margin: 0; }
 
 /* Groups of projects */
 /* overflow: hidden clips the heading's background to the rounded corners. */
-.group { border: 2px solid var(--rule); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; font-size: 15px; }
+.group { border: 2px solid var(--rule); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
 .group > h2 {
-  margin: 0; padding: var(--space-3);
+  margin: 0; padding: var(--space-4) var(--space-5);
   font-family: var(--display); font-weight: 900; font-stretch: 115%;
-  text-transform: uppercase; font-size: 15px; letter-spacing: 0.01em; line-height: 1.5;
+  text-transform: uppercase; font-size: var(--text-md); line-height: 1.5;
 }
-.group--editor { border-color: var(--red); }
-.group--report { border-color: var(--orange); }
-.group--libraries { border-color: var(--teal); }
-.group--editor > h2 { background: var(--red); color: var(--paper); }
-.group--report > h2 { background: var(--orange); color: var(--ink); }
-.group--libraries > h2 { background: var(--teal); color: var(--ink); }
+/* Each group's color fills its border and its heading. */
+.group--editor { --group-color: var(--olive); --group-text: var(--paper); }
+.group--report { --group-color: var(--olive); --group-text: var(--paper); }
+.group--libraries { --group-color: var(--ink); --group-text: var(--paper); }
+.group { border-color: var(--group-color); }
+.group > h2 { background: var(--group-color); color: var(--group-text); }
 
 .project + .project { border-top: 1px solid var(--rule); }
 .row {
-  padding: var(--space-5) var(--space-3);
-  display: flex; flex-direction: column; gap: var(--space-3);
+  padding: var(--space-6) var(--space-5);
+  display: flex; flex-direction: column; gap: var(--space-4);
 }
 
 /* The name, then the summary, then the install command, each 12px apart. */
@@ -234,7 +234,7 @@ h1 {
 
 .project-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); }
 
-.requires { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-2); color: var(--body); }
+.requires { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-2); color: var(--muted); font-size: var(--text-sm); }
 .requirement { white-space: nowrap; }
 /* The dot's left margin matches the 8px gap after it, so it sits centered between the requirements. */
 .requirement:not(:last-child)::after { content: "·"; margin-left: var(--space-2); color: var(--muted); }
@@ -243,7 +243,7 @@ h1 {
 @media (min-width: 721px) {
   .row {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 180px;
+    grid-template-columns: minmax(0, 1fr) 160px;
     gap: var(--space-7);
   }
   .requires { flex-direction: column; gap: 0; }
@@ -252,7 +252,7 @@ h1 {
 
 .name {
   font-family: var(--display); font-weight: 800; font-stretch: 110%;
-  font-size: 18px; letter-spacing: -0.01em; line-height: 1.1;
+  font-size: var(--text-md); letter-spacing: -0.01em; line-height: 1.1;
   display: inline-flex; align-items: center; gap: 5px;
 }
 /* External link icon: an arrow out of a box, drawn in the link's current color. */
@@ -264,11 +264,10 @@ h1 {
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='2'%3E%3Cpath d='M9 2h5v5M14 2 7 9M12 10v4H2V4h4'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 .summary { color: var(--body); text-wrap: pretty; }
-.credit { color: var(--muted); font-size: 12px; white-space: nowrap; }
-.version { font-family: var(--mono); background: var(--yellow); color: var(--ink); font-weight: 700; padding: 1px 6px; letter-spacing: 0.06em; border-radius: var(--radius-sm); }
+.credit { color: var(--muted); font-size: var(--text-sm); white-space: nowrap; }
+.version { font-family: var(--mono); font-size: var(--text-sm); background: var(--mustard); color: var(--ink); font-weight: 700; padding: 1px 6px; letter-spacing: 0.06em; border-radius: var(--radius-sm); }
 
 .install-cmd {
-  font-family: var(--mono); font-size: 11px;
   color: var(--paper); background: var(--ink);
   padding: 2px 6px; border-radius: var(--radius-sm);
   max-width: 100%; overflow-x: auto; white-space: nowrap;
@@ -279,12 +278,12 @@ h1 {
 .install > summary {
   list-style: none;
   display: flex; align-items: center; justify-content: center; gap: 8px;
-  height: 32px; border-top: 1px solid var(--rule);
+  height: 44px; border-top: 1px solid var(--rule);
   cursor: pointer;
-  font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+  font-size: var(--text-sm); font-weight: 700;
 }
 .install > summary::-webkit-details-marker { display: none; }
-.install > summary:hover { background: var(--ink); color: var(--paper); }
+.install > summary:hover { background: var(--rule); color: var(--ink); }
 .install > summary::after {
   content: "";
   width: 6px; height: 6px;
@@ -298,35 +297,35 @@ h1 {
 
 .install-body {
   border-top: 1px dashed #a89c84;
-  padding: var(--space-5) var(--space-3);
-  display: flex; flex-direction: column; gap: var(--space-3);
+  padding: var(--space-6) var(--space-5);
+  display: flex; flex-direction: column; gap: var(--space-4);
 }
 .install-head { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); flex-wrap: wrap; }
 .install-title { margin: 0; font-size: inherit; font-weight: 700; color: var(--ink); }
-.label { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
 .copy {
   border: 1px solid var(--ink); background: transparent; color: var(--ink);
-  font-family: var(--sans); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
-  padding: 2px 6px; cursor: pointer; border-radius: var(--radius-sm);
+  font-family: var(--sans); font-size: var(--text-sm);
+  padding: 2px 8px; cursor: pointer; border-radius: var(--radius-sm);
 }
 .copy:hover { background: var(--ink); color: var(--paper); }
 pre {
   margin: 0; background: var(--ink); color: var(--paper);
-  font-family: var(--mono); font-size: 12px; line-height: 1.6;
-  padding: var(--space-3); overflow-x: auto; border-radius: var(--radius-sm);
+  font-family: var(--mono); font-size: var(--text-sm); line-height: 1.6;
+  padding: var(--space-4); overflow-x: auto; border-radius: var(--radius-sm);
 }
 .install-body p { margin: 0; color: var(--body); }
 
 /* Footer */
 .site-footer .wrap {
-  padding-top: var(--space-5); padding-bottom: var(--space-5);
+  padding-top: var(--space-6); padding-bottom: var(--space-6);
   display: flex; justify-content: space-between; gap: var(--space-3); flex-wrap: wrap;
-  color: var(--muted); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--muted); font-size: var(--text-sm);
 }
 
-/* On mobile (after the rules it overrides), drop the section outlines. The heading-to-warning gap
-   matches main's 32px gap, so the warning sits evenly between the heading and the first section. */
+/* On mobile (after the rules it overrides), drop the section outlines and shrink the heading and side padding. */
 @media (max-width: 480px) {
-  .intro { gap: var(--space-6); }
+  :root { --text-lg: 32px; }
   .group { border: none; border-radius: 0; }
+  .warning { border-radius: 0; }
+  .row, .install-body, .group > h2, .warning { padding-left: var(--space-4); padding-right: var(--space-4); }
 }
