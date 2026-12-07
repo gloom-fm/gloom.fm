@@ -190,7 +190,10 @@ h1 {
   font-family: var(--display); font-weight: 900; font-stretch: 112%;
   font-size: var(--text-lg); line-height: 0.92; letter-spacing: -0.025em; text-transform: uppercase;
   max-width: 620px; text-wrap: balance;
+  display: flex; align-items: center; gap: var(--space-5);
 }
+/* The Ruby logo, desaturated to sit with the site's muted colors. */
+.ruby-logo { flex: none; width: 64px; height: 64px; filter: saturate(0.35); }
 
 .warning {
   border: 2px solid var(--rule);
