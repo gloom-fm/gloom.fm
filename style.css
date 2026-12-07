@@ -48,6 +48,38 @@
   src: url("fonts/plex-mono-700-latin.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
+@font-face {
+  font-family: "Lato";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/lato-400-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Lato";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/lato-400-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Lato";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("fonts/lato-700-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Lato";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("fonts/lato-700-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
 
 :root {
   --ink: #1f1b16;
@@ -59,6 +91,7 @@
   --orange: oklch(0.7 0.16 55);
   --yellow: oklch(0.84 0.15 88);
   --teal: oklch(0.58 0.09 205);
+  --sans: Lato, system-ui, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
   --display: Archivo, sans-serif;
 
@@ -68,12 +101,17 @@
   --space-3: 12px;
   --space-4: 16px;
   --space-5: 24px;
-  --space-6: 48px;
+  --space-6: 32px;
+  --space-7: 48px;
 
   /* Padding around a link's red hover background. A matching negative
      margin cancels it, so links keep their position in the layout. */
   --link-pad-y: 2px;
   --link-pad-x: 4px;
+
+  /* Corner rounding: --radius for boxes, --radius-sm for small inline elements. */
+  --radius: 6px;
+  --radius-sm: 3px;
 }
 
 * { box-sizing: border-box; }
@@ -82,9 +120,9 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font-family: var(--mono);
-  font-size: 12px;
-  line-height: 1.5;
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -101,6 +139,7 @@ code {
   font-family: var(--mono);
   background: #e0d7c2;
   padding: 0 4px;
+  border-radius: var(--radius-sm);
 }
 
 .page { min-height: 100vh; display: flex; flex-direction: column; }
@@ -115,12 +154,14 @@ code {
 .wrap { max-width: 1120px; margin: 0 auto; padding-left: 20px; padding-right: 20px; }
 @media (max-width: 480px) {
   .wrap { padding-left: var(--space-4); padding-right: var(--space-4); }
+  /* The project groups run edge to edge; the intro keeps the page's side padding. */
+  main.wrap { padding-left: 0; padding-right: 0; }
+  .intro { padding-left: var(--space-4); padding-right: var(--space-4); }
 }
 
 /* Header */
-.site-header { border-bottom: 2px solid var(--ink); }
 .site-header .wrap {
-  padding-top: var(--space-4); padding-bottom: var(--space-4);
+  padding-top: var(--space-5); padding-bottom: var(--space-5);
   display: flex; align-items: center; justify-content: space-between; gap: var(--space-4);
 }
 .logo {
@@ -136,11 +177,11 @@ code {
 /* Main */
 main.wrap {
   flex: 1; width: 100%;
-  padding-top: var(--space-5); padding-bottom: var(--space-5);
-  display: flex; flex-direction: column; gap: var(--space-5);
+  padding-top: var(--space-6); padding-bottom: var(--space-6);
+  display: flex; flex-direction: column; gap: var(--space-6);
 }
 
-.intro { border-bottom: 2px solid var(--ink); padding-bottom: var(--space-5); display: flex; flex-direction: column; gap: var(--space-4); }
+.intro { border-bottom: 2px solid var(--rule); padding-bottom: var(--space-5); display: flex; flex-direction: column; gap: var(--space-5); }
 h1 {
   margin: 0;
   font-family: var(--display); font-weight: 900; font-stretch: 112%;
@@ -149,9 +190,10 @@ h1 {
 }
 
 .warning {
-  border: 2px solid var(--ink);
+  border: 2px solid var(--rule);
   border-left: 8px solid var(--red);
-  padding: var(--space-3);
+  border-radius: var(--radius);
+  padding: var(--space-4) var(--space-3);
   color: var(--body);
   text-wrap: pretty;
   max-width: 760px;
@@ -164,42 +206,46 @@ h1 {
 .warning p { margin: 0; }
 
 /* Groups of projects */
-.group { border: 2px solid var(--ink); display: flex; flex-direction: column; }
+/* overflow: hidden clips the heading's background to the rounded corners. */
+.group { border: 2px solid var(--rule); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; font-size: 15px; }
 .group > h2 {
-  margin: 0; padding: var(--space-2) var(--space-3);
+  margin: 0; padding: var(--space-3);
   font-family: var(--display); font-weight: 900; font-stretch: 115%;
   text-transform: uppercase; font-size: 15px; letter-spacing: 0.01em; line-height: 1.5;
 }
+.group--editor { border-color: var(--red); }
+.group--report { border-color: var(--orange); }
+.group--libraries { border-color: var(--teal); }
 .group--editor > h2 { background: var(--red); color: var(--paper); }
 .group--report > h2 { background: var(--orange); color: var(--ink); }
 .group--libraries > h2 { background: var(--teal); color: var(--ink); }
 
 .project + .project { border-top: 1px solid var(--rule); }
 .row {
-  padding: var(--space-4) var(--space-3);
-  display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2);
+  padding: var(--space-5) var(--space-3);
+  display: flex; flex-direction: column; gap: var(--space-3);
 }
 
-.project-head {
-  align-self: stretch;
-  display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3);
-}
+/* The name, then the summary, then the install command, each 12px apart. */
+.project-main { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-3); }
 
-.project-body { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); }
+/* The credit sits 4px under the name, closer than the 12px to the summary. */
+.project-title { align-self: stretch; display: flex; flex-direction: column; gap: var(--space-1); }
+
+.project-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); }
 
 .requires { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-2); color: var(--body); }
 .requirement { white-space: nowrap; }
 .requirement:not(:last-child)::after { content: " ·"; color: var(--muted); }
 
-/* On wider screens the requirements get their own column, right of the project's name and body. */
+/* On wider screens the requirements get their own column, right of the project's name, summary and install command. */
 @media (min-width: 721px) {
   .row {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 180px;
-    gap: var(--space-2) var(--space-6);
+    gap: var(--space-7);
   }
-  .project-head, .project-body { grid-column: 1; }
-  .requires { grid-column: 2; grid-row: 1 / span 2; flex-direction: column; gap: 0; }
+  .requires { flex-direction: column; gap: 0; }
   .requirement:not(:last-child)::after { content: none; }
 }
 
@@ -217,15 +263,13 @@ h1 {
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='2'%3E%3Cpath d='M9 2h5v5M14 2 7 9M12 10v4H2V4h4'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 .summary { color: var(--body); text-wrap: pretty; }
-.credit { color: var(--muted); font-size: 11px; text-wrap: pretty; }
-.chips { display: flex; gap: var(--space-1); flex-wrap: wrap; }
-.chip { border: 1px solid var(--ink); padding: 0 5px; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; }
-.version { background: var(--yellow); color: var(--ink); font-weight: 700; padding: 1px 6px; letter-spacing: 0.06em; }
+.credit { color: var(--muted); font-size: 12px; white-space: nowrap; }
+.version { font-family: var(--mono); background: var(--yellow); color: var(--ink); font-weight: 700; padding: 1px 6px; letter-spacing: 0.06em; border-radius: var(--radius-sm); }
 
 .install-cmd {
   font-family: var(--mono); font-size: 11px;
   color: var(--paper); background: var(--ink);
-  padding: 2px 6px;
+  padding: 2px 6px; border-radius: var(--radius-sm);
   max-width: 100%; overflow-x: auto; white-space: nowrap;
 }
 
@@ -234,7 +278,7 @@ h1 {
 .install > summary {
   list-style: none;
   display: flex; align-items: center; justify-content: center; gap: 8px;
-  height: 22px; border-top: 1px solid var(--rule);
+  height: 32px; border-top: 1px solid var(--rule);
   cursor: pointer;
   font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
 }
@@ -253,28 +297,28 @@ h1 {
 
 .install-body {
   border-top: 1px dashed #a89c84;
-  padding: var(--space-4) var(--space-3);
-  display: flex; flex-direction: column; gap: var(--space-2);
+  padding: var(--space-5) var(--space-3);
+  display: flex; flex-direction: column; gap: var(--space-3);
 }
 .install-head { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); flex-wrap: wrap; }
+.install-title { margin: 0; font-size: inherit; font-weight: 700; color: var(--ink); }
 .label { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
 .copy {
   border: 1px solid var(--ink); background: transparent; color: var(--ink);
-  font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
-  padding: 2px 6px; cursor: pointer;
+  font-family: var(--sans); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 2px 6px; cursor: pointer; border-radius: var(--radius-sm);
 }
 .copy:hover { background: var(--ink); color: var(--paper); }
 pre {
   margin: 0; background: var(--ink); color: var(--paper);
   font-family: var(--mono); font-size: 12px; line-height: 1.6;
-  padding: var(--space-3); overflow-x: auto;
+  padding: var(--space-3); overflow-x: auto; border-radius: var(--radius-sm);
 }
 .install-body p { margin: 0; color: var(--body); }
 
 /* Footer */
-.site-footer { border-top: 2px solid var(--ink); }
 .site-footer .wrap {
-  padding-top: var(--space-4); padding-bottom: var(--space-4);
+  padding-top: var(--space-5); padding-bottom: var(--space-5);
   display: flex; justify-content: space-between; gap: var(--space-3); flex-wrap: wrap;
   color: var(--muted); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
 }

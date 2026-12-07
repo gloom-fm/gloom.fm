@@ -1,6 +1,9 @@
 Archivo (archivo-latin.woff2, archivo-latin-ext.woff2):
 Copyright 2020 The Archivo Project Authors (https://github.com/Omnibus-Type/Archivo)
 
+Lato (lato-*.woff2):
+Copyright (c) 2010-2014 by tyPoland Lukasz Dziedzic (http://www.typoland.com/) with Reserved Font Name "Lato"
+
 IBM Plex Mono (plex-mono-*.woff2):
 Copyright © 2017 IBM Corp. with Reserved Font Name "Plex"
 
