@@ -220,6 +220,7 @@ h1 {
 .group--editor { --group-color: var(--olive); --group-text: var(--paper); }
 .group--report { --group-color: var(--olive); --group-text: var(--paper); }
 .group--libraries { --group-color: var(--ink); --group-text: var(--paper); }
+.group--in-the-works { --group-color: var(--muted); --group-text: var(--paper); }
 .group { border-color: var(--group-color); }
 .group > h2 { background: var(--group-color); color: var(--group-text); }
 
@@ -258,8 +259,8 @@ h1 {
   font-size: var(--text-md); letter-spacing: -0.01em; line-height: 1.1;
   display: inline-flex; align-items: center; gap: 5px;
 }
-/* External link icon: an arrow out of a box, drawn in the link's current color. */
-.name::after {
+/* External link icon: an arrow out of a box, drawn in the link's current color. Unlinked names (gems in the works) get none. */
+a.name::after {
   content: "";
   width: 0.7em; height: 0.7em; flex: none;
   background: currentColor;
